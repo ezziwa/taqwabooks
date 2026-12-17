@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e3228">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Offline cashbook for Masjid Taqwa Kiganda: prayer collections, Awqaf rent, special collections and expenses.">
+  <title>Masjid Taqwa Kiganda | Cashbook</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <path d="M10 38V23c0-7.3 5.8-13 14-13s14 5.7 14 13v15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path>
+      <path d="M24 18.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor"></path>
+      <path d="M8 38h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9.5 21v-6h5v6"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"></path><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5A2.5 2.5 0 0 0 22 18.5z"></path><path d="M5.5 8h2.5M16 8h2.5"></path></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"></path><path d="M4 20h16"></path></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"></path><path d="M4 20h16"></path></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"></path><path d="m13.5 7.5 3 3"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"></path><rect x="4" y="9" width="16" height="8" rx="2"></rect><path d="M8 17h8v4H8z"></path></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"></path><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M16 13h3"></path></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m3 7 6 6 4-4 8 8"></path><path d="M15 17h6v-6"></path></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"></path></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"></path></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.9 6.4.8-4.7 4.5 1.2 6.3L12 17.4l-5.7 3.1 1.2-6.3L2.8 9.7l6.4-.8z"></path></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" class="brand-svg"><use href="#logo-mark"></use></svg></div>
+        <div class="brand-copy"><strong>Masjid Taqwa</strong><small>Kiganda · Cashbook</small></div>
+      </div>
+      <p class="nav-caption">Cashbook</p>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg><span>Overview</span></button>
+        <p class="nav-caption nav-sub">Income</p>
+        <button class="nav-link" data-view="income" data-stream="prayers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg><span>Prayers & Juma</span></button>
+        <button class="nav-link" data-view="income" data-stream="awqaf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"></use></svg><span>Awqaf rent</span></button>
+        <button class="nav-link" data-view="income" data-stream="idd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg><span>Idd collections</span></button>
+        <button class="nav-link" data-view="income" data-stream="seminar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"></use></svg><span>Special seminars</span></button>
+        <button class="nav-link" data-view="income" data-stream="sponsorship"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"></use></svg><span>Sponsorships</span></button>
+        <p class="nav-caption nav-sub">Money out &amp; records</p>
+        <button class="nav-link" data-view="expenses"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-receipt"></use></svg><span>Expenses</span></button>
+        <button class="nav-link" data-view="reports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"></use></svg><span>Reports</span></button>
+        <button class="nav-link" data-view="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-settings"></use></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-note"><span class="status-dot"></span><span>Works offline</span></div>
+        <small>Records stay on this device. Back up regularly.</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" class="brand-svg"><use href="#logo-mark"></use></svg></div>
+          <div><strong>Masjid Taqwa</strong><small>Kiganda Cashbook</small></div>
+        </div>
+        <div class="breadcrumb" id="pageLabel">Overview <span>/</span> Kiganda</div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="backupButton" type="button" title="Back up data" aria-label="Back up data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg></button>
+          <button class="icon-button" id="lockButton" type="button" title="Lock cashbook" aria-label="Lock cashbook"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg></button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Financial overview</p>
+            <h1>Assalamu Alaikum</h1>
+            <p class="muted">A clear view of the mosque's income, spending and cash in hand.</p>
+          </div>
+          <button class="button primary" id="quickEntryButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>Record today's collections</button>
+        </div>
+
+        <div class="backup-notice" id="backupNotice" role="status">
+          <span class="notice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <div class="notice-copy"><strong>Backup reminder</strong><span id="backupReminderText">Make a backup regularly to protect your records.</span></div>
+          <button class="text-button" id="backupNowButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>Back up now</button>
+        </div>
+
+        <section class="cash-hero" aria-label="Running cash in hand">
+          <div class="cash-hero-main">
+            <p class="cash-eyebrow"><span class="status-dot"></span>Running cash position</p>
+            <p class="cash-label">Cash in hand</p>
+            <strong class="cash-amount" id="dashBalance">UGX 0</strong>
+            <p class="cash-formula">Opening balance <b id="dashOpening">UGX 0</b> + all income − expenses</p>
+            <div class="cash-hero-actions">
+              <button class="button gold" type="button" data-open-opening><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil"></use></svg><span data-opening-label>Set opening balance</span></button>
+              <span class="hero-days"><b id="dashDays">0</b> days recorded</span>
+            </div>
+          </div>
+          <div class="cash-hero-side">
+            <div class="hero-stat"><span><i class="legend-dot teal"></i>Total income</span><strong id="dashCollections">UGX 0</strong></div>
+            <div class="hero-stat"><span><i class="legend-dot clay"></i>Total expenses</span><strong id="dashExpenses">UGX 0</strong></div>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Today's prayer collections</h2><p class="muted" id="todayDate"></p></div>
+              <button class="text-button" type="button" data-goto="income" data-stream="prayers">Open register<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            </div>
+            <div class="prayer-list" id="todayPrayerList"></div>
+            <div class="total-strip"><span>Total collected today</span><strong id="todayTotal">UGX 0</strong></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Recent activity</h2><p class="muted">Latest collection records and expenses</p></div>
+            </div>
+            <div id="recentActivity" class="activity-list"></div>
+          </section>
+        </div>
+
+        <section class="panel monthly-panel">
+          <div class="panel-heading">
+            <div><h2>This month's summary</h2><p class="muted" id="monthCaption"></p></div>
+            <button class="text-button" type="button" data-goto="reports">View reports<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+          <div class="month-summary">
+            <div><small>Income</small><strong id="monthCollections">UGX 0</strong></div>
+            <div><small>Expenses</small><strong id="monthExpenses">UGX 0</strong></div>
+            <div><small>Month net</small><strong id="monthBalance">UGX 0</strong></div>
+          </div>
+          <div class="breakdown-list month-streams" id="monthStreams"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Awqaf rent</h2><p class="muted" id="awqafCaption"></p></div>
+            <button class="text-button" type="button" data-goto="income" data-stream="awqaf">Open Awqaf<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+          <div id="dashAwqaf"></div>
+        </section>
+      </section>
+
+      <section class="page" id="incomePage">
+        <div class="chip-row" id="streamChips" role="tablist" aria-label="Income categories">
+          <button type="button" class="chip active" role="tab" data-stream="prayers">Prayers &amp; Juma</button>
+          <button type="button" class="chip" role="tab" data-stream="awqaf">Awqaf rent</button>
+          <button type="button" class="chip" role="tab" data-stream="idd">Idd</button>
+          <button type="button" class="chip" role="tab" data-stream="seminar">Seminars</button>
+          <button type="button" class="chip" role="tab" data-stream="sponsorship">Sponsorships</button>
+        </div>
+        <div class="stream" id="stream-prayers">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Income · Prayers</p>
+            <h1>Daily register</h1>
+            <p class="muted">Enter the amount received at each prayer. On Fridays the Dhuhr prayer is the Juma prayer.</p>
+          </div>
+          <button class="button primary" id="saveDayButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>Save daily record</button>
+        </div>
+
+        <section class="panel register-panel">
+          <div class="form-row register-date-row"><label for="entryDate">Record date</label><input type="date" id="entryDate"><span class="badge-juma hidden" id="jumaBadge">Friday · Juma prayer</span></div>
+          <div class="prayer-entry-grid" id="prayerInputs"></div>
+          <div class="register-total"><div><small>Total collections for this day</small><strong id="registerTotal">UGX 0</strong></div><span class="currency-chip">UGX</span></div>
+          <p class="form-hint">Enter zero or leave a prayer blank if no collection was received. Saving again for the same date updates that day's amounts.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Collection history</h2><p class="muted">Select a date to edit its prayer amounts.</p></div>
+            <input class="search-input" id="registerSearch" type="search" placeholder="Search date…" aria-label="Search collection history by date">
+          </div>
+          <div class="table-wrap">
+            <table class="records-table register-table">
+              <thead><tr><th>Date</th><th>Fajr</th><th>Dhuhr / Juma</th><th>Asr</th><th>Maghib</th><th>Isha</th><th>Total</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="registerRows"></tbody>
+            </table>
+          </div>
+          <button class="button secondary more-button hidden" id="registerMore" type="button">Show more</button>
+        </section>
+      </div>
+
+        <div class="stream hidden" id="stream-awqaf">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Income · Awqaf</p>
+              <h1>Awqaf rent</h1>
+              <p class="muted">Rent from the mosque's rental properties. It supports public welfare, education, healthcare and more.</p>
+            </div>
+            <button class="button primary" id="addPaymentButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>Record rent payment</button>
+          </div>
+          <div class="month-nav">
+            <button class="icon-button" id="awqafPrev" type="button" aria-label="Previous month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-l"></use></svg></button>
+            <input type="month" id="awqafMonthInput" aria-label="Rent month">
+            <button class="icon-button" id="awqafNext" type="button" aria-label="Next month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-r"></use></svg></button>
+          </div>
+          <div class="stat-grid awqaf-stats" id="awqafStats"></div>
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Awqaf fund</h2><p class="muted">Rent received to date minus money spent from the fund.</p></div>
+              <button class="button secondary" id="addAwqafSpendButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>Record Awqaf spending</button>
+            </div>
+            <div id="awqafFund"></div>
+          </section>
+          <div id="awqafList"></div>
+          <p class="form-hint">Rent is listed under the month it is paid for. Reports count the money on the day it was received. Change properties, names and amounts in Settings.</p>
+        </div>
+
+        <div class="stream hidden" id="stream-special"><div id="specialBody"></div></div>
+      </section>
+
+      <section class="page" id="expensesPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Outgoings</p>
+            <h1>Expenses</h1>
+            <p class="muted">Record as many expenses per day as you need. Every payment keeps its own reason and amount.</p>
+          </div>
+          <button class="button primary" id="addExpenseButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>Add expense</button>
+        </div>
+
+        <div class="stat-grid compact-stats">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total expenses</span><span class="stat-icon amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trend-down"></use></svg></span></div>
+            <strong id="expenseTotalAll">UGX 0</strong><small>All recorded mosque expenses</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>This month</span><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"></use></svg></span></div>
+            <strong id="expenseTotalMonth">UGX 0</strong><small>Expenses this calendar month</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>From Awqaf fund</span><span class="stat-icon teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"></use></svg></span></div>
+            <strong id="expenseTotalAwqaf">UGX 0</strong><small>Welfare, education, healthcare and more</small>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Expense ledger</h2><p class="muted">Several entries can share the same date. Edit or delete any expense whenever necessary.</p></div>
+            <div class="chip-row chip-inline" id="expenseFilter" role="tablist" aria-label="Filter by fund"><button type="button" class="chip active" data-fund="all">All</button><button type="button" class="chip" data-fund="general">General</button><button type="button" class="chip" data-fund="awqaf">Awqaf fund</button></div>
+            <input class="search-input" id="expenseSearch" type="search" placeholder="Search description or date…" aria-label="Search expenses">
+          </div>
+          <div class="table-wrap">
+            <table class="records-table expense-table">
+              <thead><tr><th>Date</th><th>Description / reason</th><th>Amount</th><th>Last updated</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="expenseRows"></tbody>
+            </table>
+          </div>
+          <button class="button secondary more-button hidden" id="expenseMore" type="button">Show more</button>
+        </section>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Accountability</p>
+            <h1>Financial reports</h1>
+            <p class="muted">Review income, expenses and cash in hand by period.</p>
+          </div>
+          <div class="heading-side">
+            <div class="heading-actions">
+              <button class="button primary" id="printReportButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"></use></svg>Print / Save PDF</button>
+              <button class="button secondary" id="exportCsvButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>Export CSV</button>
+            </div>
+            <p class="pdf-note" id="pdfNameHint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg><span>PDF file name appears here.</span></p>
+          </div>
+        </div>
+
+        <section class="panel report-controls">
+          <div class="control-group"><label for="reportPeriod">Report period</label><select id="reportPeriod"><option value="day">Daily</option><option value="week" selected>Weekly</option><option value="month">Monthly</option><option value="year">Yearly</option><option value="custom">Custom range</option></select></div>
+          <div class="control-group"><label for="reportDate">Choose date</label><input type="date" id="reportDate"></div>
+          <div class="control-group custom-date hidden"><label for="reportFrom">From</label><input type="date" id="reportFrom"></div>
+          <div class="control-group custom-date hidden"><label for="reportTo">To</label><input type="date" id="reportTo"></div>
+          <button class="button primary" id="runReportButton" type="button">Generate report</button>
+        </section>
+
+        <div class="report-range" id="reportRange"></div>
+        <div class="stat-grid report-stats">
+          <article class="stat-card">
+            <div class="stat-top"><span>Income</span><span class="stat-icon teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trend-up"></use></svg></span></div>
+            <strong id="reportCollections">UGX 0</strong><small>All income sources</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Expenses</span><span class="stat-icon amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trend-down"></use></svg></span></div>
+            <strong id="reportExpenses">UGX 0</strong><small>Recorded spending</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Net this period</span><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"></use></svg></span></div>
+            <strong id="reportBalance">UGX 0</strong><small>Income minus expenses</small>
+          </article>
+        </div>
+
+        <section class="cash-bridge" aria-label="Opening cash, period movement and closing cash">
+          <div class="bridge-item"><small>Opening cash</small><strong id="reportOpening">UGX 0</strong><span>Before this period</span></div>
+          <div class="bridge-operator" aria-hidden="true">+</div>
+          <div class="bridge-item"><small>Movement this period</small><strong id="reportMovement">UGX 0</strong><span>Income minus expenses</span></div>
+          <div class="bridge-operator" aria-hidden="true">=</div>
+          <div class="bridge-item bridge-closing"><small>Cash in hand at period end</small><strong id="reportClosing">UGX 0</strong><span>Opening cash + movement</span></div>
+          <button class="text-button bridge-edit" type="button" data-open-opening><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil"></use></svg>Change opening balance</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Income by source</h2><p class="muted">Prayers, Awqaf rent and special collections.</p></div></div>
+          <div id="reportSourceBreakdown" class="breakdown-list breakdown-wide"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Awqaf fund</h2><p class="muted">Rent received, and what it was spent on, in this period.</p></div></div>
+          <div id="reportAwqafFund"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Prayer collection breakdown</h2><p class="muted">Totals for the selected reporting period.</p></div></div>
+          <div id="reportPrayerBreakdown" class="breakdown-list"></div>
+          <p class="form-hint" id="jumaNote"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Daily breakdown</h2><p class="muted">Income, expenses and running cash for each date in this period.</p></div></div>
+          <div class="table-wrap">
+            <table class="records-table report-table">
+              <thead><tr><th>Date</th><th>Income</th><th>Expenses</th><th>Net</th><th>Cash in hand</th></tr></thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Monthly closing</h2><p class="muted">Close a verified month to prevent further changes to its transactions.</p></div></div>
+          <div class="close-month-controls"><input type="month" id="closeMonthInput" aria-label="Month to close or reopen"><button class="button primary" id="closeMonthButton" type="button">Close selected month</button><button class="button secondary" id="reopenMonthButton" type="button">Reopen month</button></div>
+          <div id="closedMonthsList" class="closed-months-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Audit history</h2><p class="muted">Recent record additions, edits, deletions and month closing actions.</p></div></div>
+          <div class="table-wrap">
+            <table class="records-table audit-table">
+              <thead><tr><th>When</th><th>Action</th><th>Record</th><th>Details</th></tr></thead>
+              <tbody id="auditRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Configuration</p>
+            <h1>Settings</h1>
+            <p class="muted">Manage Awqaf properties, security and your data backup.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Awqaf properties</h2><p class="muted" id="propSummary"></p></div>
+            <button class="button primary" id="addPropertyButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>Add property</button>
+          </div>
+          <div id="propertyList" class="rec-list"></div>
+          <p class="form-hint">Add as many properties as you need and change a name or rent at any time. A rent change applies from the month you choose, so past months keep their old amount.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Security</h2><p class="muted">The PIN protects the cashbook on this device.</p></div></div>
+          <div class="settings-actions">
+            <button class="button secondary" id="changePinButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>Change PIN</button>
+            <button class="button secondary" id="lockNowButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>Lock now</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Backup &amp; restore</h2><p class="muted" id="backupStatusText"></p></div></div>
+          <div class="settings-actions">
+            <button class="button primary" id="settingsBackupButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>Back up now</button>
+            <button class="button secondary" id="restoreButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg>Restore a backup</button>
+          </div>
+          <p class="form-hint" id="storageHint"></p>
+        </section>
+
+        <section class="panel cloud-panel">
+          <div class="panel-heading">
+            <div><h2>Cloud snapshots</h2><p class="muted" id="cloudStatusText">No cloud connection checked yet.</p></div>
+            <button class="button secondary" id="cloudSettingsButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>Connection</button>
+          </div>
+          <div class="settings-actions">
+            <button class="button primary" id="cloudBackupButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg>Back up to cloud now</button>
+            <button class="button secondary" id="cloudRestoreButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-history"></use></svg>Cloud restore</button>
+          </div>
+          <p class="form-hint">The snapshot is encrypted on this phone before upload. The passphrase is never saved on the phone or sent to the Worker. The latest 30 snapshots are retained.</p>
+        </section>
+      </section>
+
+      <footer class="footer">MASJID TAQWA KIGANDA <span>·</span> Digital cashbook v2 <span>·</span> <span id="storageStatus">Local device storage</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-view="dashboard" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></button>
+    <button data-view="income" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wallet"></use></svg><span>Income</span></button>
+    <button data-view="expenses" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-receipt"></use></svg><span>Expenses</span></button>
+    <button data-view="reports" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"></use></svg><span>Reports</span></button>
+    <button data-view="settings" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-settings"></use></svg><span>Settings</span></button>
+  </nav>
+
+  <dialog id="expenseDialog" class="modal">
+    <form id="expenseForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Cash outflow</p><h2 id="expenseModalTitle">Add expense</h2></div>
+        <button type="button" class="close-button" id="closeExpenseModal" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <input type="hidden" id="expenseId">
+      <label for="expenseDate">Expense date</label><input type="date" id="expenseDate" required>
+      <label for="expenseAmount">Amount (UGX)</label><input type="number" id="expenseAmount" min="1" step="1" inputmode="numeric" placeholder="e.g. 25000" required>
+      <label for="expenseDescription">Description / reason</label><textarea id="expenseDescription" rows="3" maxlength="300" placeholder="What was the money used for?" required></textarea>
+      <label for="expenseFund">Paid from</label>
+      <select id="expenseFund"><option value="general">General funds (prayers, special collections)</option><option value="awqaf">Awqaf fund (rent income)</option></select>
+      <div id="expensePurposeRow" class="hidden">
+        <label for="expensePurpose">Awqaf purpose</label>
+        <select id="expensePurpose"><option>Public welfare</option><option>Education</option><option>Healthcare</option><option>Other</option></select>
+        <p class="form-hint" id="expenseFundHint"></p>
+      </div>
+      <p class="form-hint">A clear description is required for accountability. Save several expenses on the same date one after another.</p>
+      <div class="modal-actions">
+        <button type="button" class="button ghost" id="cancelExpense">Cancel</button>
+        <button type="button" class="button secondary" id="saveAndAddExpense">Save &amp; add another</button>
+        <button type="submit" class="button primary">Save expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="openingDialog" class="modal">
+    <form id="openingForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Cash position</p><h2>Opening balance</h2></div>
+        <button type="button" class="close-button" id="closeOpeningModal" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <p class="modal-intro">Cash already in hand before the first record in this cashbook. Use <strong>0</strong> if you are starting from scratch.</p>
+      <label for="openingAmount">Opening cash balance (UGX)</label>
+      <input type="number" id="openingAmount" min="0" step="1" inputmode="numeric" placeholder="e.g. 150000">
+      <p class="form-hint">Cash in hand = opening balance + all collections − all expenses.</p>
+      <div class="modal-actions">
+        <button type="button" class="button ghost" id="cancelOpening">Cancel</button>
+        <button type="submit" class="button primary">Save opening balance</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="paymentDialog" class="modal">
+    <form id="paymentForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Awqaf rent</p><h2 id="paymentTitle">Record rent payment</h2></div>
+        <button type="button" class="close-button" id="closePayment" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <input type="hidden" id="payId">
+      <label for="payProperty">Property</label><select id="payProperty" required></select>
+      <label for="payPeriod">Rent for month</label><input type="month" id="payPeriod" required>
+      <label for="payDate">Date received</label><input type="date" id="payDate" required>
+      <label for="payAmount">Amount received (UGX)</label><input type="number" id="payAmount" min="1" step="1" inputmode="numeric" placeholder="e.g. 150000" required>
+      <label for="payTenant">Tenant (optional)</label><input type="text" id="payTenant" maxlength="80" autocomplete="off">
+      <label for="payNote">Note (optional)</label><input type="text" id="payNote" maxlength="200" autocomplete="off">
+      <p class="form-hint">Part payments are fine. Record each one and the app tracks what is still owed.</p>
+      <div class="modal-actions">
+        <button type="button" class="button ghost" id="cancelPayment">Cancel</button>
+        <button type="submit" class="button primary">Save payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="propertyDialog" class="modal">
+    <form id="propertyForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Awqaf settings</p><h2 id="propertyTitle">Add property</h2></div>
+        <button type="button" class="close-button" id="closeProperty" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <input type="hidden" id="propId">
+      <label for="propName">Property name</label><input type="text" id="propName" maxlength="80" autocomplete="off" placeholder="e.g. Kiganda Rental 4" required>
+      <label for="propLocation">Location (optional)</label><input type="text" id="propLocation" maxlength="80" autocomplete="off" placeholder="e.g. Kawempe">
+      <label for="propTenant">Current tenant (optional)</label><input type="text" id="propTenant" maxlength="80" autocomplete="off">
+      <label for="propRent">Monthly rent (UGX)</label><input type="number" id="propRent" min="1" step="1" inputmode="numeric" placeholder="e.g. 150000" required>
+      <div id="propRentFromRow" class="hidden"><label for="propRentFrom">New rent applies from</label><input type="month" id="propRentFrom"></div>
+      <label for="propStart">Rent starts in</label><input type="month" id="propStart" required>
+      <label for="propEnd">Rent ends in (optional)</label><input type="month" id="propEnd">
+      <p class="form-hint">Leave the end month blank while the property is rented. Set it when the property is sold or no longer collects rent.</p>
+      <div class="modal-actions">
+        <button type="button" class="button ghost" id="cancelProperty">Cancel</button>
+        <button type="button" class="button danger hidden" id="deleteProperty">Delete property</button>
+        <button type="submit" class="button primary">Save property</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="specialDialog" class="modal">
+    <form id="specialForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Special collection</p><h2 id="specialTitle">Add collection</h2></div>
+        <button type="button" class="close-button" id="closeSpecial" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <input type="hidden" id="spId"><input type="hidden" id="spType">
+      <div id="spOccasionRow"><label for="spOccasion">Occasion</label><select id="spOccasion"><option>Idd Al-Fitr</option><option>Idd Al-Adha</option></select></div>
+      <div id="spNameRow"><label for="spName" id="spNameLabel">Name</label><input type="text" id="spName" maxlength="120" autocomplete="off"></div>
+      <label for="spDate">Date</label><input type="date" id="spDate" required>
+      <label for="spAmount">Amount (UGX)</label><input type="number" id="spAmount" min="1" step="1" inputmode="numeric" placeholder="e.g. 500000" required>
+      <label for="spNote" id="spNoteLabel">Details (optional)</label><input type="text" id="spNote" maxlength="200" autocomplete="off">
+      <div class="modal-actions">
+        <button type="button" class="button ghost" id="cancelSpecial">Cancel</button>
+        <button type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal confirm-modal">
+    <div class="modal-heading">
+      <h2>Delete record?</h2>
+      <button class="close-button" id="closeConfirm" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <p id="confirmMessage">This action cannot be undone.</p>
+    <div class="modal-actions"><button class="button secondary" id="keepRecord" type="button">Cancel</button><button class="button danger" id="confirmDelete" type="button">Delete</button></div>
+  </dialog>
+
+  <dialog id="cloudSecretDialog" class="modal">
+    <form id="cloudSecretForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Cloud connection</p><h2>Worker secret</h2></div>
+        <button type="button" class="close-button" id="closeCloudSecret" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <p class="muted">Enter the backup secret configured in Cloudflare. It is stored only in this phone's browser profile for future cloud operations.</p>
+      <label for="cloudSecretInput">Long Worker secret</label>
+      <input id="cloudSecretInput" type="password" minlength="32" maxlength="512" autocomplete="off" spellcheck="false" required>
+      <p class="form-hint" id="cloudSecretError"></p>
+      <div class="modal-actions"><button type="button" class="button ghost" id="cancelCloudSecret">Cancel</button><button type="submit" class="button primary">Save secret</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="passphraseDialog" class="modal pin-modal">
+    <form id="passphraseForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">End-to-end encrypted snapshot</p><h2 id="passphraseTitle">Enter backup passphrase</h2></div>
+        <button type="button" class="close-button" id="closePassphrase" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <p class="muted" id="passphraseDescription">Use the same passphrase every time. It is not stored or recoverable.</p>
+      <label for="passphraseInput">Backup passphrase</label>
+      <input id="passphraseInput" type="password" minlength="12" maxlength="128" autocomplete="off" required>
+      <p class="form-hint" id="passphraseError"></p>
+      <div class="modal-actions"><button type="button" class="button ghost" id="cancelPassphrase">Cancel</button><button type="submit" class="button primary" id="passphraseSubmit">Continue</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cloudRestoreDialog" class="modal">
+    <div class="modal-heading">
+      <div><p class="eyebrow">Restore from cloud</p><h2>Choose a snapshot</h2></div>
+      <button type="button" class="close-button" id="closeCloudRestore" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <p class="muted">Restoring replaces the cashbook data on this phone. You will be asked to confirm before anything changes.</p>
+    <div id="cloudSnapshotList" class="cloud-snapshot-list"><p class="form-hint">Loading snapshots…</p></div>
+  </dialog>
+
+  <dialog id="pinDialog" class="modal pin-modal">
+    <form id="pinForm" method="dialog">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Local access security</p><h2 id="pinTitle">Protect your cashbook</h2></div>
+      </div>
+      <p class="muted" id="pinDescription">Create a 4–8 digit PIN. You will need it whenever you open the cashbook.</p>
+      <label for="pinInput">PIN</label><input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required>
+      <label for="pinConfirmInput" id="pinConfirmLabel">Confirm PIN</label><input id="pinConfirmInput" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required>
+      <p class="form-hint" id="pinError"></p>
+      <div class="modal-actions"><button type="submit" class="button primary" id="pinSubmit">Set PIN</button></div>
+    </form>
+  </dialog>
+
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" class="brand-svg"><use href="#logo-mark"></use></svg></div>
+      <p class="eyebrow">Masjid Taqwa Kiganda</p>
+      <h1>Cashbook locked</h1>
+      <p class="muted">Enter your PIN to continue.</p>
+      <form id="unlockForm">
+        <input id="unlockPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" placeholder="Enter PIN" autocomplete="off" required aria-label="Cashbook PIN">
+        <button class="button primary" type="submit">Unlock cashbook</button>
+        <p class="form-hint" id="unlockError"></p>
+      </form>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div id="printArea"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

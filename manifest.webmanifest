@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Masjid Taqwa Kiganda Cashbook",
+  "short_name": "Taqwa Cashbook",
+  "description": "Offline cashbook for Masjid Taqwa Kiganda: prayer collections, Awqaf rent, special collections and expenses",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe4",
+  "theme_color": "#0e3228",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Record today's collections", "short_name": "Collections", "url": "./#income/prayers" },
+    { "name": "Awqaf rent", "short_name": "Awqaf", "url": "./#income/awqaf" },
+    { "name": "Add expense", "short_name": "Expenses", "url": "./#expenses" }
+  ]
+}

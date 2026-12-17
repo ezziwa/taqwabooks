@@ -1,0 +1,15 @@
+/wrangler.toml
+/package.json
+/package-lock.json
+/README.txt
+/OFL-InstrumentSans.txt
+/OFL-Fraunces.txt
+/src/
+/tests/
+/node_modules/
+/.assetsignore
+/.git/
+/.gitignore
+/.wrangler/
+/**/.DS_Store
+/**/*.test.js

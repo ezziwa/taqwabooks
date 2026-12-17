@@ -1,0 +1,12 @@
+name = "masjid-taqwa-cashbook"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "BACKUPS"
+bucket_name = "masjid-taqwa-cashbook-backups"
+
