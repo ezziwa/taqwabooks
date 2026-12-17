@@ -8,5 +8,5 @@ binding = "ASSETS"
 
 [[r2_buckets]]
 binding = "BACKUPS"
-bucket_name = "masjid-taqwa-cashbook-backups"
+bucket_name = "masjid"
 
